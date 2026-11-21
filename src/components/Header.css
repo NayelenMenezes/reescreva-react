@@ -1,0 +1,240 @@
+.header-principal {
+  width: 100%;
+  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px 0 20px;
+}
+
+/* Barra de Acessibilidade */
+.barra-acessibilidade {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.seletor-voz {
+  background-color: var(--white);
+  color: var(--text-color);
+  border: none;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 175px;
+  cursor: pointer;
+}
+
+.btn-acessibilidade {
+  background-color: var(--white);
+  color: var(--text-color);
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-acessibilidade:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.btn-contraste {
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.btn-circulo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+/* Linha principal do Header (Mobile primeiro) */
+.header-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.logo-texto {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 700;
+  order: 1;
+}
+
+.logo-texto span {
+  color: var(--accent-color);
+}
+
+.logo-texto:hover {
+  color: var(--accent-color);
+}
+
+.header-principal .btn-login {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--accent-color);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.header-principal .btn-login:hover {
+  background-color: #b84317;
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Menu Mobile */
+#menu {
+  order: 3;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  margin-right: -20px;
+  margin-top: 12px;
+  background-color: var(--text-color);
+}
+
+#menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#menu a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  color: var(--bg-color);
+  font-weight: 700;
+  font-size: 18px;
+  padding: 12px 20px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#menu a:hover {
+  background-color: #1f2937;
+  color: var(--white);
+}
+
+/* Desktop médio (a partir de 860px) */
+@media (min-width: 860px) {
+  .header-principal {
+    padding: 10px 4% 14px 4%;
+  }
+
+  .header-conteudo {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .logo-texto {
+    margin-right: auto;
+    font-size: 27px;
+  }
+
+  #menu {
+    order: 2;
+    width: auto;
+    margin: 0;
+    background-color: transparent;
+  }
+
+  #menu ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #menu a {
+    display: inline-block;
+    width: auto;
+    padding: 7px 13px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: 2px solid transparent;
+  }
+
+  #menu a:hover {
+    background-color: var(--text-color);
+    border-color: var(--text-color);
+    color: var(--white);
+  }
+
+  .header-principal .btn-login {
+    order: 3;
+    margin-left: 6px;
+    padding: 7px 16px;
+    font-size: 18px;
+  }
+}
+
+/* Desktop amplo (a partir de 1100px) */
+@media (min-width: 1100px) {
+  .header-principal {
+    padding: 10px 5% 15px 5%;
+  }
+
+  .logo-texto {
+    font-size: 30px;
+  }
+
+  #menu ul {
+    gap: 14px;
+  }
+
+  #menu a {
+    padding: 8px 16px;
+    font-size: 20px;
+  }
+
+  .header-principal .btn-login {
+    margin-left: 14px;
+    padding: 8px 20px;
+    font-size: 20px;
+  }
+}
+
+/* Alto Contraste no Header */
+body.alto-contraste .header-principal {
+  background-color: #000000 !important;
+  border-bottom: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste .seletor-voz {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+}
+
+body.alto-contraste #menu a:hover {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+}

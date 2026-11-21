@@ -1,0 +1,144 @@
+.login-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.705), rgba(0, 0, 0, 0.733)),
+    url('/assets/images/bk-login-grande.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  background-color: #1b4b7269;
+  border-radius: 10px;
+  border: 2px solid #d9531e4d;
+  color: #F4EFE6;
+  padding: 30px 40px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  backdrop-filter: blur(20px);
+}
+
+.login-container h1 {
+  font-size: 2.3em;
+  text-align: center;
+  text-shadow: 2px 2px 4px #00000096;
+  margin-bottom: 20px;
+}
+
+#mensagem-erro {
+  color: #ff4d4d;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.login-container .form-label {
+  color: #F4EFE6;
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.campo-com-icone {
+  position: relative;
+  width: 100%;
+}
+
+.login-container .form-control {
+  background-color: #F4EFE6;
+  border-radius: 40px;
+  border: none;
+  font-size: 1.1em;
+  color: #111827;
+  padding: 12px 45px 12px 20px;
+  box-shadow: 2px 2px 4px #00000088;
+}
+
+.login-container .form-control:focus {
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px #d8521d86;
+}
+
+.campo-com-icone i {
+  color: #111827;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+
+.esquecer-senha {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0 20px;
+  text-shadow: 2px 2px 4px #00000096;
+}
+
+.esquecer-senha a {
+  text-decoration: none;
+  color: #F4EFE6;
+}
+
+.esquecer-senha a:hover {
+  text-decoration: underline;
+  color: #D9531E;
+}
+
+.login-container .btn-login {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background-color: #D9531E;
+  border-radius: 40px;
+  border: none;
+  text-shadow: 2px 2px 4px #00000096;
+  font-size: 1.2em;
+  color: #F4EFE6;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.login-container .btn-login:hover {
+  background-color: #2771ad;
+  color: #F4EFE6;
+  transform: translateY(-1px);
+}
+
+.cadastrar {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 20px;
+  text-shadow: 2px 2px 4px #00000096;
+}
+
+.cadastrar a {
+  text-decoration: none;
+  color: #F4EFE6;
+  font-weight: 700;
+}
+
+.cadastrar a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    padding: 25px 20px;
+  }
+
+  .login-container h1 {
+    font-size: 1.8em;
+  }
+}

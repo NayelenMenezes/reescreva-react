@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Magra:wght@400;700&display=swap');
+
+:root {
+  --primary-color: #1b4b72;
+  --accent-color: #D9531E;
+  --bg-color: #F4EFE6;
+  --text-color: #111827;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Magra', Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+main.container {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.titulo-secao {
+  color: var(--primary-color);
+  margin-bottom: 30px;
+}
+
+.card {
+  background-color: var(--white);
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.btn-card {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 30px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-card:hover {
+  background-color: #b84317;
+  color: var(--white);
+}
