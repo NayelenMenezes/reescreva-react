@@ -20,10 +20,10 @@ export default function Footer() {
                             <Link to="/">Página Inicial</Link>
                         </li>
                         <li>
-                            <Link to="/em-breve">Buscar Turmas</Link>
+                            <Link to="/turmas">Buscar Turmas</Link>
                         </li>
                         <li>
-                            <Link to="/em-breve">Indicar Alguém</Link>
+                            <Link to="/indicar">Indicar Alguém</Link>
                         </li>
                     </ul>
                 </div>

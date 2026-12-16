@@ -1,0 +1,617 @@
+/* ========== Área administrativa ========== */
+.admin-area {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.admin-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4%;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-bottom: 2px solid #d9531e73;
+}
+
+.admin-logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.admin-logo span {
+  color: var(--accent-color);
+}
+
+.admin-logo:hover {
+  color: var(--white);
+  opacity: 0.9;
+}
+
+.admin-usuario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-usuario-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.admin-usuario-info span {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.btn-sair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 18px;
+  background-color: var(--accent-color);
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-sair:hover {
+  background-color: #b84317;
+}
+
+/* Abas */
+.admin-abas {
+  display: flex;
+  gap: 8px;
+  padding: 0 4%;
+  background-color: var(--text-color);
+}
+
+.admin-abas a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  color: #d1d5db;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+
+.admin-abas a:hover {
+  color: var(--white);
+}
+
+.admin-abas a.active {
+  color: var(--white);
+  border-bottom-color: var(--accent-color);
+}
+
+.admin-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 4% 50px;
+}
+
+/* Cabeçalho de cada aba */
+.admin-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-titulo h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-titulo p {
+  margin: 2px 0 0;
+  color: #4b5563;
+}
+
+/* Filtros */
+.admin-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 18px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.admin-filtros label,
+.campo-admin label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.admin-filtros select,
+.admin-filtros input,
+.campo-admin input,
+.campo-admin select,
+.campo-admin textarea {
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 1rem;
+  background-color: var(--white);
+  font-family: inherit;
+  min-width: 180px;
+}
+
+.admin-filtros select:focus-visible,
+.admin-filtros input:focus-visible,
+.campo-admin input:focus-visible,
+.campo-admin select:focus-visible,
+.campo-admin textarea:focus-visible,
+.btn-admin:focus-visible,
+.btn-tabela:focus-visible,
+.select-status:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 1px;
+}
+
+/* Botões */
+.btn-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-admin:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background-color: var(--accent-color);
+  color: var(--white);
+}
+
+.btn-primario:hover:not(:disabled) {
+  background-color: #b84317;
+}
+
+.btn-secundario {
+  background-color: #e5e7eb;
+  color: var(--text-color);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background-color: #d1d5db;
+}
+
+.btn-azul {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-azul:hover:not(:disabled) {
+  background-color: #153b5a;
+}
+
+.btn-perigo {
+  background-color: #dc2626;
+  color: var(--white);
+}
+
+.btn-perigo:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* Tabela */
+.tabela-admin-box {
+  position: relative;
+  overflow-x: auto;
+  border-radius: 12px;
+  background-color: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tabela-admin-box.atualizando {
+  opacity: 0.6;
+}
+
+.tabela-admin {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela-admin th {
+  background-color: #2771ad;
+  color: var(--white);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  padding: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela-admin td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.tabela-admin tbody tr:hover {
+  background-color: #faf8f4;
+}
+
+.admin-area .texto-secundario {
+  display: block;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.tabela-admin .linha-detalhes td {
+  background-color: #fdf3ec;
+  font-size: 0.95rem;
+}
+
+.tabela-vazia {
+  padding: 30px 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.acoes-tabela {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-tabela {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-radius: 14px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+.btn-tabela:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-tabela.editar {
+  background-color: #42721b;
+}
+
+.btn-tabela.turma {
+  background-color: var(--primary-color);
+}
+
+.btn-tabela.detalhes {
+  background-color: #6b7280;
+}
+
+.btn-tabela.excluir {
+  background-color: #dc2626;
+}
+
+.link-contato {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #15803d;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link-contato:hover {
+  text-decoration: underline;
+}
+
+/* Status */
+.select-status {
+  border-radius: 14px;
+  border: 2px solid transparent;
+  padding: 4px 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.status-pendente {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-contato {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-matriculado {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-cancelado {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+.etiqueta {
+  display: inline-block;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Vagas */
+.vagas-barra {
+  width: 110px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.vagas-barra span {
+  display: block;
+  height: 100%;
+  background-color: var(--primary-color);
+}
+
+.vagas-barra.cheia span {
+  background-color: #dc2626;
+}
+
+/* Interruptor ativa/inativa */
+.btn-situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 8px;
+}
+
+.btn-situacao i {
+  font-size: 1.8rem;
+}
+
+.btn-situacao.ativa {
+  color: #15803d;
+}
+
+.btn-situacao.inativa {
+  color: #6b7280;
+}
+
+.btn-situacao:disabled {
+  cursor: wait;
+}
+
+/* Paginação */
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.resumo-lista {
+  margin: 10px 2px 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+/* Aviso de sucesso */
+.aviso-sucesso {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1900; /* abaixo das janelas modais */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #166534;
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.aviso-sucesso > i {
+  font-size: 1.5rem;
+}
+
+.aviso-sucesso button {
+  border: none;
+  background: transparent;
+  color: var(--white);
+  font-size: 1.3rem;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+/* Caixas de destaque dentro dos modais */
+.destaque-vaga {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.destaque-vaga i {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.destaque-vaga.ocupa {
+  background-color: #fde7dc;
+  color: #9a3412;
+}
+
+.destaque-vaga.devolve {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.destaque-vaga.bloqueio {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.destaque-vaga.info {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+/* Formulário (modal de turma) */
+.form-admin-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 16px;
+}
+
+.campo-admin input,
+.campo-admin select,
+.campo-admin textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.campo-admin .campo-erro {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.campo-admin .campo-dica {
+  color: #4b5563;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.campo-admin.invalido input,
+.campo-admin.invalido select {
+  border: 2px solid #b91c1c;
+}
+
+.linha-cep {
+  display: flex;
+  gap: 8px;
+}
+
+.linha-cep input {
+  flex: 1;
+}
+
+.checkbox-admin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.checkbox-admin input {
+  width: 20px;
+  height: 20px;
+}
+
+.mapa-seletor {
+  height: 280px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--text-color);
+}
+
+.mapa-seletor-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 700px) {
+  .form-admin-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-admin-grade .largura-total {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-usuario-info {
+    display: none;
+  }
+
+  .admin-abas a {
+    padding: 12px 10px;
+  }
+
+  .admin-titulo h1 {
+    font-size: 1.5rem;
+  }
+}
+.admin-area .campo-rotulo {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.campo-admin .campo-dica,
+.campo-admin .campo-erro {
+  display: block;
+  margin: 2px 0 6px;
+}

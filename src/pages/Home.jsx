@@ -117,10 +117,10 @@ export default function Home() {
                     <div className="hero-conteudo">
                         <h1>NUNCA É TARDE PARA APRENDER</h1>
                         <div className="hero-botoes">
-                            <Link className="btn-hero" to="/em-breve">
+                            <Link className="btn-hero" to="/turmas">
                                 ACHE UMA TURMA
                             </Link>
-                            <Link className="btn-hero" to="/em-breve">
+                            <Link className="btn-hero" to="/indicar">
                                 INDIQUE ALGUÉM
                             </Link>
                         </div>

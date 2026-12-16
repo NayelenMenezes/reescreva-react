@@ -1,7 +1,14 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login';
-import Usuarios from './pages/Usuarios';
+import Turmas from './pages/Turmas';
+import Indicacao from './pages/Indicacao';
+import AuthProvider from './context/AuthProvider';
+import RotaProtegida from './components/RotaProtegida';
+import AdminLayout from './pages/admin/AdminLayout';
+import AdminIndicacoes from './pages/admin/AdminIndicacoes';
+import AdminTurmas from './pages/admin/AdminTurmas';
+// Usuarios.jsx / TabelaUsuarios.jsx ficam guardados para uma futura aba de usuários.
 import './App.css';
 
 function EmBreve() {
@@ -20,13 +27,27 @@ function EmBreve() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home/>} />
-        <Route path="/login" element={<Login/>} />
-        <Route path="/usuarios" element={<Usuarios/>} />
-        <Route path="/em-breve" element={<EmBreve/>} />
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home/>} />
+          <Route path="/login" element={<Login/>} />
+          <Route path="/turmas" element={<Turmas/>} />
+          <Route path="/indicar" element={<Indicacao/>} />
+
+          <Route element={<RotaProtegida/>}>
+            <Route path="/admin" element={<AdminLayout/>}>
+              <Route index element={<Navigate to="indicacoes" replace/>} />
+              <Route path="indicacoes" element={<AdminIndicacoes/>} />
+              <Route path="turmas" element={<AdminTurmas/>} />
+            </Route>
+          </Route>
+          <Route path="/usuarios" element={<Navigate to="/admin" replace/>} />
+
+          <Route path="/em-breve" element={<EmBreve/>} />
+          <Route path="*" element={<EmBreve/>} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

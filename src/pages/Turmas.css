@@ -1,0 +1,271 @@
+/* ---------- Filtros ---------- */
+.turmas-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid rgba(217, 83, 30, 0.45);
+}
+
+.campo-busca {
+  position: relative;
+  width: 100%;
+}
+
+.campo-busca input {
+  width: 100%;
+  border: 2px solid var(--text-color);
+  border-radius: 12px;
+  padding: 8px 40px 8px 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  background-color: var(--white);
+}
+
+.campo-busca i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.filtros-direita {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.filtro-turno,
+.filtro-vaga {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.filtro-turno select {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background-color: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.filtro-vaga input,
+.check-grande {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+.filtro-vaga input::before,
+.check-grande::before {
+  content: '';
+  width: 14px;
+  height: 8px;
+  border-left: 3px solid var(--text-color);
+  border-bottom: 3px solid var(--text-color);
+  transform: rotate(-45deg) translate(1px, -2px);
+  opacity: 0;
+}
+
+.filtro-vaga input:checked::before,
+.check-grande:checked::before {
+  opacity: 1;
+}
+
+.filtro-vaga input:focus-visible,
+.check-grande:focus-visible,
+.filtro-turno select:focus-visible,
+.campo-busca input:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ---------- Painel escuro (lista + mapa) ---------- */
+.turmas-painel-wrapper {
+  padding: 22px 14px 40px;
+  border-bottom: 1px solid rgba(217, 83, 30, 0.45);
+}
+
+.turmas-painel {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* No celular o mapa vem primeiro, dentro de um quadro escuro, e a lista depois */
+.turmas-mapa-box {
+  order: 1;
+  background-color: var(--text-color);
+  border-radius: 28px;
+  padding: 14px;
+  height: 340px;
+}
+
+.turmas-lista-box {
+  order: 2;
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.turmas-lista-box h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--text-color);
+}
+
+.turmas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.turmas-status {
+  margin: 12px 4px;
+  font-weight: 700;
+}
+
+.turma-card {
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.turma-card.em-foco {
+  border-color: var(--accent-color);
+}
+
+.turma-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+  text-align: left;
+}
+
+.turma-card p {
+  margin: 0;
+  text-align: left;
+}
+
+.turma-card-icones {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+
+.btn-icone {
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.btn-icone:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.turma-card .btn-acao-turma {
+  font-size: 0.95rem;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .turmas-filtros {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 4%;
+  }
+
+  .campo-busca {
+    max-width: 340px;
+  }
+
+  .turmas-painel-wrapper {
+    padding: 30px 4% 60px;
+  }
+
+  .turmas-painel {
+    flex-direction: row;
+    align-items: stretch;
+    background-color: var(--text-color);
+    border-radius: 28px;
+    padding: 18px;
+    min-height: 520px;
+  }
+
+  .turmas-lista-box {
+    order: 1;
+    width: 320px;
+    flex-shrink: 0;
+  }
+
+  .turmas-lista {
+    max-height: 460px;
+  }
+
+  .turmas-mapa-box {
+    order: 2;
+    flex: 1;
+    height: auto;
+    padding: 0;
+    background-color: transparent;
+  }
+}
+
+/* ---------- Alto contraste ---------- */
+body.alto-contraste .turmas-filtros,
+body.alto-contraste .cabecalho-pagina,
+body.alto-contraste .turmas-lista-box,
+body.alto-contraste .turma-card {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffff00 !important;
+}
+
+body.alto-contraste .turma-card {
+  border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste .btn-icone {
+  color: #ffff00;
+}

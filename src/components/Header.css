@@ -238,3 +238,14 @@ body.alto-contraste #menu a:hover {
   background-color: #ffff00 !important;
   color: #000000 !important;
 }
+/* Link da página atual */
+#menu a.active {
+  background-color: var(--text-color);
+  color: var(--white);
+}
+
+@media (min-width: 860px) {
+  #menu a.active {
+    border-color: var(--text-color);
+  }
+}

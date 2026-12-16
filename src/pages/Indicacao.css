@@ -1,0 +1,373 @@
+.indicacao-layout {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(217, 83, 30, 0.45);
+}
+
+/* ---------- Coluna azul "Como funciona" ---------- */
+.indicacao-lateral {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 24px 22px 30px;
+}
+
+.como-funciona-titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.como-funciona-titulo h2 {
+  color: var(--white);
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.btn-icone-claro {
+  color: var(--white);
+}
+
+.btn-icone-claro:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.como-funciona-passos {
+  list-style: none;
+  counter-reset: passo;
+  padding: 0;
+  margin: 18px 0 26px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.como-funciona-passos li {
+  counter-increment: passo;
+  margin-bottom: 16px;
+}
+
+.como-funciona-passos li::before {
+  content: counter(passo) '. ';
+}
+
+.aviso-dados {
+  background-color: #0f2f4a;
+  border-radius: 18px;
+  padding: 18px 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.indicacao-foto {
+  display: none;
+}
+
+/* ---------- Formulário ---------- */
+.indicacao-conteudo {
+  padding: 26px 20px 40px;
+}
+
+.form-indicacao fieldset {
+  border: none;
+  margin: 0 0 30px;
+  padding: 0;
+}
+
+.form-indicacao legend {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.texto-pequeno {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.campo-entrada {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.campo input,
+.campo textarea,
+.select-turma select {
+  width: 100%;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 1rem;
+  background-color: var(--white);
+  font-family: inherit;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible,
+.select-turma select:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 1px;
+}
+
+.campo-invalido input,
+.campo-invalido textarea {
+  border: 2px solid #b91c1c;
+}
+
+.campo-dica {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.campo-erro,
+.aviso-campo {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.linha-dupla {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Preferência de turma */
+.turma-filtro-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.indicacao-mapa {
+  background-color: var(--text-color);
+  border-radius: 28px;
+  padding: 12px;
+  height: 320px;
+  transition: opacity 0.2s ease;
+}
+
+.indicacao-mapa.desativado {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.indicacao-mapa .mensagem-erro-api {
+  background-color: var(--white);
+}
+
+.select-turma {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 0;
+}
+
+.turma-escolhida {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #fde7dc;
+  font-size: 1rem;
+}
+
+.turma-escolhida i {
+  color: var(--accent-color);
+}
+
+.escolher-depois {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  font-weight: 700;
+  margin: 14px 0 0;
+}
+
+/* Botão enviar */
+.enviar-linha {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.btn-enviar {
+  background-color: var(--accent-color);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 10px 34px;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  background-color: #b84317;
+  transform: translateY(-2px);
+}
+
+.btn-enviar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Sucesso */
+.indicacao-sucesso {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.indicacao-sucesso > i {
+  font-size: 4rem;
+  color: #16a34a;
+}
+
+.indicacao-sucesso h2 {
+  font-weight: 700;
+  margin: 6px 0 12px;
+}
+
+.indicacao-sucesso-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.indicacao-sucesso .btn-enviar {
+  font-size: 1.2rem;
+}
+
+.link-voltar {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .indicacao-layout {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .indicacao-lateral {
+    width: 34%;
+    max-width: 380px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 26px;
+  }
+
+  .como-funciona-titulo {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .aviso-dados {
+    margin-top: auto;
+  }
+
+  .indicacao-foto {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-top: 22px;
+  }
+
+  .indicacao-conteudo {
+    flex: 1;
+    padding: 30px 5% 50px;
+    max-width: 760px;
+  }
+
+  .form-indicacao legend {
+    text-align: left;
+    font-size: 1.6rem;
+  }
+
+  /* Rótulo ao lado do campo, como no Figma */
+  .campo:not(.campo-empilhado) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .campo:not(.campo-empilhado) > label {
+    min-width: 140px;
+    padding-top: 8px;
+  }
+
+  .linha-dupla {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .linha-dupla .campo {
+    flex: 1;
+  }
+
+  .linha-dupla .campo-curto {
+    flex: 0 0 170px;
+  }
+
+  .linha-dupla .campo-curto > label {
+    min-width: auto;
+  }
+
+  .indicacao-mapa {
+    height: 300px;
+  }
+
+  .select-turma {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .select-turma select {
+    flex: 1;
+  }
+}
+
+/* ---------- Alto contraste ---------- */
+body.alto-contraste .indicacao-lateral,
+body.alto-contraste .aviso-dados,
+body.alto-contraste .turma-escolhida {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffff00;
+}
+
+body.alto-contraste .campo-dica {
+  color: #ffffff;
+}

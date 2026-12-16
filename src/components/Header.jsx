@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
+import { useAuth } from '../context/auth';
 import './Header.css';
 
 export default function Header() {
+    const { usuario } = useAuth();
     const [altoContraste, setAltoContraste] = useState(false);
     const [tamanhoFonte, setTamanhoFonte] = useState(100);
     const [lendo, setLendo] = useState(false);
@@ -154,9 +156,15 @@ export default function Header() {
 
                 <Navbar />
 
-                <Link className="btn-login" to="/login">
-                    <i className="bx bxs-user"></i> LOGIN
-                </Link>
+                {usuario ? (
+                    <Link className="btn-login" to="/admin">
+                        <i className="bx bxs-dashboard"></i> ÁREA ADMIN
+                    </Link>
+                ) : (
+                    <Link className="btn-login" to="/login">
+                        <i className="bx bxs-user"></i> LOGIN
+                    </Link>
+                )}
             </div>
         </header>
     );

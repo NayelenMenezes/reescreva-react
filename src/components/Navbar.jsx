@@ -1,17 +1,17 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export default function Navbar() {
     return (
         <nav id="menu" aria-label="Menu principal">
             <ul>
                 <li>
-                    <Link to="/">Home</Link>
+                    <NavLink to="/" end>Home</NavLink>
                 </li>
                 <li>
-                    <Link to="/em-breve">Turmas</Link>
+                    <NavLink to="/turmas">Turmas</NavLink>
                 </li>
                 <li>
-                    <Link to="/em-breve">Indique Alguém</Link>
+                    <NavLink to="/indicar">Indique Alguém</NavLink>
                 </li>
             </ul>
         </nav>

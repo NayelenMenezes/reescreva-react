@@ -1,0 +1,158 @@
+.mapa-turmas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.mapa-turmas-leaflet {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  font-family: inherit;
+}
+
+/* Botões + e - */
+.mapa-zoom {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mapa-zoom button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--accent-color);
+  color: var(--white);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.mapa-zoom button:hover {
+  background-color: #b84317;
+}
+
+/* Marcador */
+.marcador-turma {
+  background: transparent;
+  border: none;
+}
+
+.marcador-turma i {
+  font-size: 36px;
+  color: var(--accent-color);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.marcador-turma.selecionado i {
+  color: var(--primary-color);
+  font-size: 40px;
+}
+
+/* Balão */
+.mapa-turmas .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+}
+
+.mapa-turmas .leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: 'Magra', Arial, Helvetica, sans-serif;
+}
+
+.popup-turma {
+  min-width: 170px;
+}
+
+.popup-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.popup-categoria {
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.popup-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+
+.popup-badge.com-vaga {
+  background-color: #16a34a;
+}
+
+.popup-badge.sem-vaga {
+  background-color: #6b7280;
+}
+
+.popup-nome {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--text-color);
+}
+
+.popup-info {
+  margin: 4px 0 8px !important;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #4b5563;
+}
+
+.btn-acao-turma {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent-color);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 3px 12px;
+  cursor: pointer;
+}
+
+.btn-acao-turma:hover {
+  background-color: #b84317;
+}
+
+.btn-acao-turma:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.mapa-aviso {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  margin: 0;
+  padding: 2px 12px;
+  border-radius: 12px;
+  background-color: rgba(17, 24, 39, 0.8);
+  color: var(--white);
+  font-size: 13px;
+  white-space: nowrap;
+}
